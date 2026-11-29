@@ -44,3 +44,4 @@ Original repository skills (virtual-resume-probe and github-playbook-sync) are p
 - [memory-via-openmausbot-ceo](https://github.com/tomasshane20230813-bot/Tom-Xia-SKill-/blob/main/skills/memory-via-openmausbot-ceo/SKILL.md)
 
 - [chinese-sourcing-and-name-judgment](https://github.com/tomasshane20230813-bot/Tom-Xia-SKill-/blob/main/skills/chinese-sourcing-and-name-judgment/SKILL.md)：全球寻访华人与从领英姓名侧面判断华人的核心技能（含高置信方言/拼音姓氏表与边界规范）。
+- [exa-first-linkedin-enrichment-workflow](https://github.com/tomasshane20230813-bot/Tom-Xia-SKill-/blob/main/skills/exa-first-linkedin-enrichment-workflow/SKILL.md)：Exa 优先免费读取 LinkedIn URL 履历与分层 Enrichment 省额度工作流。
