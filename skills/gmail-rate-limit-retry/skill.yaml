@@ -1,0 +1,5 @@
+name: gmail_rate_limit_retry
+title: Gmail 限流处理
+description: 发邮件撞上 Gmail 连接器限流（connector_rate_limited，共享配额）时立刻停手报 Tom、稿子备好、约 60 秒窗口一过立即重发；限流当下换账号无效，跟进绝不换账号。
+category: Work and knowledge
+include_in_prompt: true
