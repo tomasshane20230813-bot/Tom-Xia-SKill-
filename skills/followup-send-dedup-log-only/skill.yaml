@@ -1,0 +1,5 @@
+name: followup_send_dedup_log_only
+title: 批量发送发前防重只读本地日志
+description: 批量发送脚本发前防重检查只读本地日志、不调 Gmail 搜索；后台轮次里 Gmail 搜索逐封弹审批卡，发送本身由批量预审批一次覆盖。
+category: Work and knowledge
+include_in_prompt: true
