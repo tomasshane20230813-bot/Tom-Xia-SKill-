@@ -1,0 +1,5 @@
+name: deepctrls_feishu_interview_link
+title: DeepCtrls 面试提醒加飞书链接说明
+description: 给 DeepCtrls 面试人选发提醒邮件时加一条飞书链接说明：点进去如显示需要组织者同意可忽略，直接进入即可。
+category: Work and knowledge
+include_in_prompt: true
