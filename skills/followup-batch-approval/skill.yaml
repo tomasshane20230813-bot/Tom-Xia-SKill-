@@ -1,0 +1,5 @@
+name: followup_batch_approval
+title: 批量发送一次性汇总审批
+description: 批量跟进发送需要他审批时，一次性汇总预审批、一次点完；绝不一封一封弹卡；预审批只做前台、不带 schedule_id、不跨轮次。
+category: Work and knowledge
+include_in_prompt: true

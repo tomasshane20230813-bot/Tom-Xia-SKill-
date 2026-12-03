@@ -29,7 +29,7 @@
 
 ## 批量预审批，一次审完（Tom 2026-11-30 定）
 
-- 建好当天全部待发跟进稿之后、发第一封之前，一次性为当天每一封调用 permissions.preapprove（connector `gmail`，method `users.messages.send`，binding 含 `recipients`（该封全部 To/Cc/Bcc 地址）与 `thread_id`（首封 threadId），`schedule_id` 用 cron id `followup-auto-send-daily`；每次调用最多 8 个 action，超过 8 封分两次调）。
+- 建好当天全部待发跟进稿之后、发第一封之前，一次性为当天每一封调用 permissions.preapprove（connector `gmail`，method `users.messages.send`，binding 含 `recipients`（该封全部 To/Cc/Bcc 地址）与 `thread_id`（首封 threadId）；每次调用最多 8 个 action，超过 8 封分两次调）。**绝不带 schedule_id**——定时任务的预审批一律 not_preapprovable（2026-12-01 实测），预审批只在 Tom 在场的前台轮次里做；新一轮次启动发送前重新做一次批量预审批。完整规则见长期 skill `followup-batch-approval`（Tom 2026-12-03 立为长期规则：所有批量跟进审批一律一次性汇总）。
 - 然后停下等 Tom 在 Muse App 里一次点完（卡会一次性全到齐）；不要逐封现要现等、不要在扫轮中途再弹卡。
 - 被 Tom 拒绝或过期未点的那封不发，记入待审批清单随总账汇报，不重试、不绕过、不换账号重发。
 - 查 Gmail 只用 hatch_gws_cli（list/get），绝不调用连接器的搜索/读取工具，避免读操作也弹审批卡。（2026-12-02 修正：这句只适用于扫轮 worker 当轮内的调用；发送脚本作为独立后台进程运行时，hatch_gws_cli 的 Gmail 调用同样逐封弹卡，见下节。）
