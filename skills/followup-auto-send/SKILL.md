@@ -42,6 +42,13 @@
 - 适用边界：扫轮 worker 自己在当轮里调 Gmail 查收件箱/已发送（核验回信、核对首封日）不受此限；禁的是发送脚本作为独立后台进程运行时再去查 Gmail。断点续跑用 `start_idx` 跳过已发序号；续跑前先人工核验日志尾行 + 已发送里查下一封收件人。
 - 写新扫轮脚本时把这条写进脚本注释；详见长期 skill `followup-send-dedup-log-only`。
 
+## 发送路径兜底：raw 与草稿双双报 prepare 失败时改走 +send（2026-12-04 定）
+
+- 2026-12-04 下午 15:14 起实测：`users messages send --upload` 与 `users drafts send` 共用 prepare 步骤，双双报 `could not prepare send; no message was sent`，tomxiaoversea raw×4 + draft×5、thomasxia469 raw×2 + draft×1，12 次全部失败、已发送 0 封；连接 status 是 connected、scope `users.messages.send` 是 granted，不是账号/地址/内容问题。`+send` 快捷方式是另一条准备路径，一次即发，531/532/533 号首封均已核验 SENT。
+- 兜底顺序（每封）：raw send 失败两次 → 草稿路径（drafts create + drafts send）→ 也失败 → 改走 `+send`：从该封 .eml 提取纯文本正文与解码后 Subject，`hatch_gws_cli gmail +send --to <收件人> --subject <解码后 Subject> --body <正文>`，body 用 python subprocess 传参避开 shell 引号坑；发件账号与首封同账号（默认 tomxiaoversea，thomasxia469 的加 `--account d86ba77556f44160a6671c71d091b50a`）。
+- 代价与记录：`+send` 没有 threadId 参数，带不上 In-Reply-To/References，发出后落在新 thread（Gmail 常按 Re: Subject 归并，但不保证）；日志、人物档、空间卡必须写明「该封经 +send 发出、落在新 thread <新 threadId>」，后续跟进串这个新 thread，不再串原首封 thread。核验照常：已发送读回 To/Subject/正文（QP 序列为 0）。
+- 换号修不好 prepare 失败（prepare 是连接器共享步骤），不要换号死磕；+send 同样走审批卡，不绕过。
+
 ## 数据来源与判定
 
 - 「已发首封」以 Gmail 已发送为准，不凭记忆；「无回信」以发送前查该人邮箱的收件箱记录为准。
