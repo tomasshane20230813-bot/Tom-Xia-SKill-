@@ -1,0 +1,21 @@
+name: candidate_booking_intake
+title: Candidate booking intake
+description: Act at once on a booked or inbound candidate by verifying the person against stored records before sending anything, then setting the standard reminders.
+category: Work and knowledge
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - assistant-msg-e7a8b74a
+  - ~/workspace/custom-skills/candidate_booking_intake/SKILL.md
+  - ~/workspace/custom-skills/candidate_booking_intake/skill.yaml
+  measurement:
+    proxy_metric_id: identity_verified_before_send
+    success_criterion: Within 21 days of install, no confirmation email or calendar invite is sent to a person Tom later identifies as the wrong person, and every intake whose identity rests only on a screenshot or an ambiguous name is matched against stored records or verified with one question before any send.
+    window_days: 21
+  needs_review: false
+  rationale: 'On 2026-11-27 Tom sent a screenshot about a person booked for a 6pm call and asked for a reminder and a confirmation email with the invite link. The agent guessed Gary and sent email 400 with the Meet link at 5.17pm; Tom then said it was the wrong person. The calendar event was deleted but the email could not be recalled. I read the managed candidate_booking_intake skill in full. It tells the agent to act at once without asking whether Tom knows the candidate, and its ask-one-question rule applies only before writing a contact into a record, not before sending. The amendment adds a match-first gate for screenshot-only or ambiguous identity; confident matches still act at once. Checked and rejected: email-first intake reversals sit in unmanaged candidate-intake-sync; the Gmail rate-limit distinction is already in AGENTS.md; dual-account and Email Campaign fixes were already published in session; the 86 terminal failures are detail-less with 0 failed cron runs; repeated_handoff_suppression is system policy out of scope; only 4 managed skills are active so no consolidation is triggered; both connector amendments match their bases.'
+  review_after: 2026-12-18T09:27:29.385125+00:00
+  reviewed_at: 2026-11-27T09:27:29.385125+00:00
+  run_id: sirun_1c830125acbd48fa9cf3cadf6385870a
